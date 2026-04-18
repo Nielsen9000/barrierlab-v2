@@ -39,84 +39,59 @@
     </div>
   </section>
 
-  <!-- SECTION 2: SCROLL BARRIER ANIMATION -->
-  <section id="barrier" class="barrier-section">
-    <div class="barrier-container">
-      <div class="barrier-intro">
-        <p class="eyebrow">The Science</p>
-        <h2>How barrier-first skincare works.</h2>
-      </div>
+  <!-- SCROLL-DRIVEN BARRIER ANIMATION -->
+  <section id="barrier-scroll" class="barrier-scroll-section">
+    <div class="barrier-scroll-wrapper">
+      <div class="barrier-scroll-pinned">
+        <div class="barrier-scroll-content">
+          <p class="scroll-eyebrow">The Science</p>
 
-      <!-- Stage 1 -->
-      <div class="barrier-stage" data-stage="1">
-        <div class="stage-content">
-          <p class="stage-number">01 — The Problem</p>
-          <h3>Your barrier is working harder than you think.</h3>
-          <p>Pollution, fragrance, harsh actives, over-cleansing. Your skin's first line of defense takes damage every day. When the barrier breaks down, everything becomes reactive — redness, dehydration, sensitivity, irritation.</p>
-        </div>
-        <div class="stage-image">
-          <img src="assets/frames/frame-1-problem.jpg" alt="Compromised skin barrier">
-        </div>
-      </div>
-
-      <!-- Stage 2 -->
-      <div class="barrier-stage" data-stage="2">
-        <div class="stage-content">
-          <p class="stage-number">02 — Cleanse</p>
-          <h3>Cleansing that removes impurities, not your barrier.</h3>
-          <p>Low-pH formula. No sulfates, no fragrance, no stripping. The facial wash removes what needs to go — sebum, pollution, sunscreen — and leaves everything else where it belongs.</p>
-          <div class="stage-product">
-            <strong>Radiant Glow Facial Wash</strong>
-            <span>Low-pH · Fragrance-free · €29.99</span>
+          <!-- Stage text that changes as user scrolls -->
+          <div class="scroll-text-container">
+            <div class="scroll-text scroll-text-active" data-stage="1">
+              <p class="scroll-stage-number">01 — The Problem</p>
+              <h2>Your barrier is working harder than you think.</h2>
+              <p class="scroll-body">Pollution, fragrance, harsh actives. Your skin's first line of defense takes damage every day.</p>
+            </div>
+            <div class="scroll-text" data-stage="2">
+              <p class="scroll-stage-number">02 — Cleanse</p>
+              <h2>Cleansing that removes impurities, not your barrier.</h2>
+              <p class="scroll-body">Low-pH formula. No sulfates, no fragrance, no stripping.</p>
+            </div>
+            <div class="scroll-text" data-stage="3">
+              <p class="scroll-stage-number">03 — Treat</p>
+              <h2>Actives that respect the barrier.</h2>
+              <p class="scroll-body">2% Vitamin C with Ferulic Acid. Concentrations chosen for efficacy without reactivity.</p>
+            </div>
+            <div class="scroll-text" data-stage="4">
+              <p class="scroll-stage-number">04 — Repair</p>
+              <h2>Rebuilding the wall, one lipid at a time.</h2>
+              <p class="scroll-body">Ceramides, Bidens Pilosa, and Bisabolol. Real structural repair.</p>
+            </div>
+            <div class="scroll-text" data-stage="5">
+              <p class="scroll-stage-number">05 — The Result</p>
+              <h2>Skin that defends itself.</h2>
+              <p class="scroll-body">A functioning barrier means less reactivity, better hydration, visible calm.</p>
+            </div>
           </div>
         </div>
-        <div class="stage-image">
-          <img src="assets/frames/frame-2-cleanse.jpg" alt="Gentle cleansing">
-        </div>
-      </div>
 
-      <!-- Stage 3 -->
-      <div class="barrier-stage" data-stage="3">
-        <div class="stage-content">
-          <p class="stage-number">03 — Treat</p>
-          <h3>Actives that respect the barrier.</h3>
-          <p>2% Natural Vitamin C with Ferulic Acid for brightness. Hyaluronic Acid for hydration. Concentrations chosen for efficacy without triggering reactivity.</p>
-          <div class="stage-product">
-            <strong>Vitamin C Serum</strong>
-            <span>2% Vitamin C + Ferulic + HA · €29.99</span>
-          </div>
+        <!-- Images that crossfade as user scrolls -->
+        <div class="scroll-image-container">
+          <img src="assets/frames/frame-1-problem.jpg" class="scroll-image scroll-image-active" data-stage="1" alt="Compromised barrier">
+          <img src="assets/frames/frame-2-cleanse.jpg" class="scroll-image" data-stage="2" alt="Gentle cleansing">
+          <img src="assets/frames/frame-3-treat.jpg" class="scroll-image" data-stage="3" alt="Active treatment">
+          <img src="assets/frames/frame-4-repair.jpg" class="scroll-image" data-stage="4" alt="Structural repair">
+          <img src="assets/frames/frame-5-result.jpg" class="scroll-image" data-stage="5" alt="Healed barrier">
         </div>
-        <div class="stage-image">
-          <img src="assets/frames/frame-3-treat.jpg" alt="Active treatment">
-        </div>
-      </div>
 
-      <!-- Stage 4 -->
-      <div class="barrier-stage" data-stage="4">
-        <div class="stage-content">
-          <p class="stage-number">04 — Repair</p>
-          <h3>Rebuilding the wall, one lipid at a time.</h3>
-          <p>Ceramides, Bidens Pilosa, and Bisabolol. Real structural repair — not just surface hydration. The barrier becomes measurably more resilient with consistent use.</p>
-          <div class="stage-product">
-            <strong>Day Cream + Retinol Alternative</strong>
-            <span>Daily repair · From €24.99</span>
-          </div>
-        </div>
-        <div class="stage-image">
-          <img src="assets/frames/frame-4-repair.jpg" alt="Structural repair">
-        </div>
-      </div>
-
-      <!-- Stage 5 -->
-      <div class="barrier-stage" data-stage="5">
-        <div class="stage-content">
-          <p class="stage-number">05 — The Result</p>
-          <h3>Skin that defends itself.</h3>
-          <p>A functioning barrier means less reactivity, better hydration, visible calm. This is what barrier-first skincare actually looks like — not transformation overnight, but consistent, science-backed repair.</p>
-          <a href="#" class="cta-primary">Start your ritual →</a>
-        </div>
-        <div class="stage-image">
-          <img src="assets/frames/frame-5-result.jpg" alt="Healed barrier">
+        <!-- Progress indicator -->
+        <div class="scroll-progress">
+          <span class="scroll-progress-dot active" data-stage="1"></span>
+          <span class="scroll-progress-dot" data-stage="2"></span>
+          <span class="scroll-progress-dot" data-stage="3"></span>
+          <span class="scroll-progress-dot" data-stage="4"></span>
+          <span class="scroll-progress-dot" data-stage="5"></span>
         </div>
       </div>
     </div>
@@ -261,5 +236,6 @@
     <p class="copyright">© 2026 BarrierLab. All rights reserved.</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>

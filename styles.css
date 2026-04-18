@@ -116,8 +116,7 @@ header {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(250, 250, 247, 0.95);
-  backdrop-filter: blur(10px);
+  background: rgba(250, 250, 247, 0.98);
   border-bottom: 1px solid var(--border);
 }
 
@@ -380,13 +379,15 @@ section {
 .products-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px 60px;
+  gap: 64px 48px;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 .product-card {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
   text-decoration: none;
   color: inherit;
   transition: transform var(--duration) var(--ease);
@@ -534,7 +535,7 @@ section {
 }
 
 .how-image {
-  aspect-ratio: 4/5;
+  aspect-ratio: 16/9;
   border-radius: 8px;
   overflow: hidden;
 }

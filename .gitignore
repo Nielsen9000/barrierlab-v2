@@ -1,1 +1,21 @@
+# Mac filesystem clutter
+.DS_Store
+**/.DS_Store
+
+# Test/experimental files
 test-images/
+
+# Runway upload working files (not needed on remote)
+assets/products/resized/
+
+# OS / editor noise
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Node / build artifacts (just in case for the future)
+node_modules/
+dist/
+build/

@@ -4,35 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BarrierLab — Skincare for Reactive Skin</title>
+  <link rel="preload" as="image" href="assets/frames/web/hero-poster.jpg" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <!-- HEADER / NAV -->
-  <header>
+  <header class="site-header">
     <nav>
-      <a href="#" class="logo">BarrierLab</a>
+      <a href="/" class="site-logo">BarrierLab</a>
       <ul>
         <li><a href="#">Shop</a></li>
         <li><a href="#">About</a></li>
         <li><a href="#">FAQ</a></li>
         <li><a href="#">Contact</a></li>
       </ul>
-      <button>Cart (0)</button>
+      <a href="#" class="cart-link">Cart (0)</a>
     </nav>
   </header>
 
   <!-- SECTION 1: HERO -->
   <section id="hero">
     <video
-      src="assets/hero-video.mp4"
       autoplay
       loop
       muted
       playsinline
-      preload="auto"
-      poster="assets/frames/frame-4-repair.jpg"
-      class="hero-video">
+      preload="none"
+      poster="assets/frames/web/hero-poster.jpg"
+      disableremoteplayback
+      class="hero-video"
+      data-src="assets/hero-video.mp4">
     </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -57,7 +59,7 @@
     <div class="how-grid">
       <div class="how-card">
         <div class="how-image">
-          <img src="assets/frames/frame-1-problem.jpg" alt="Cleanse" loading="lazy">
+          <img src="assets/frames/web/frame-1-problem.jpg" alt="Cleanse" loading="lazy">
         </div>
         <div class="how-info">
           <p class="how-step">01 · Cleanse</p>
@@ -68,7 +70,7 @@
 
       <div class="how-card">
         <div class="how-image">
-          <img src="assets/frames/frame-2-cleanse.jpg" alt="Treat" loading="lazy">
+          <img src="assets/frames/web/frame-2-cleanse.jpg" alt="Treat" loading="lazy">
         </div>
         <div class="how-info">
           <p class="how-step">02 · Treat</p>
@@ -79,7 +81,7 @@
 
       <div class="how-card">
         <div class="how-image">
-          <img src="assets/frames/frame-3-treat.jpg" alt="Hydrate" loading="lazy">
+          <img src="assets/frames/web/frame-3-treat.jpg" alt="Hydrate" loading="lazy">
         </div>
         <div class="how-info">
           <p class="how-step">03 · Hydrate</p>
@@ -90,7 +92,7 @@
 
       <div class="how-card">
         <div class="how-image">
-          <img src="assets/frames/frame-4-repair.jpg" alt="Repair" loading="lazy">
+          <img src="assets/frames/web/frame-4-repair.jpg" alt="Repair" loading="lazy">
         </div>
         <div class="how-info">
           <p class="how-step">04 · Repair</p>
@@ -112,7 +114,7 @@
     <div class="products-grid">
       <a href="#" class="product-card">
         <div class="product-image">
-          <img src="assets/products/wash-bottle.jpg" alt="Radiant Glow Facial Wash" loading="lazy">
+          <img src="assets/products/web/wash-bottle.jpg" alt="Radiant Glow Facial Wash" loading="lazy">
         </div>
         <div class="product-info">
           <p class="product-step">01 · Cleanse</p>
@@ -127,7 +129,7 @@
 
       <a href="#" class="product-card">
         <div class="product-image">
-          <img src="assets/products/serum-bottle.jpg" alt="Vitamin C Serum" loading="lazy">
+          <img src="assets/products/web/serum-bottle.jpg" alt="Vitamin C Serum" loading="lazy">
         </div>
         <div class="product-info">
           <p class="product-step">02 · Treat</p>
@@ -142,7 +144,7 @@
 
       <a href="#" class="product-card">
         <div class="product-image">
-          <img src="assets/products/daycream-bottle.jpg" alt="Moisturising Day Cream" loading="lazy">
+          <img src="assets/products/web/daycream-bottle.jpg" alt="Moisturising Day Cream" loading="lazy">
         </div>
         <div class="product-info">
           <p class="product-step">03 · Hydrate</p>
@@ -157,7 +159,7 @@
 
       <a href="#" class="product-card">
         <div class="product-image">
-          <img src="assets/products/retinol-bottle.jpg" alt="Retinol Alternative Moisturiser" loading="lazy">
+          <img src="assets/products/web/retinol-bottle.jpg" alt="Retinol Alternative Moisturiser" loading="lazy">
         </div>
         <div class="product-info">
           <p class="product-step">04 · Repair</p>
@@ -173,67 +175,169 @@
   </section>
 
   <!-- SECTION 4: RITUAL -->
-  <section id="ritual">
-    <p class="eyebrow">The Ritual</p>
-    <h2>Simple. Consistent. Effective.</h2>
+  <section class="ritual">
+    <div class="ritual__header">
+      <span class="eyebrow">THE RITUAL</span>
+      <h2>Twice daily. Three steps. Nothing wasted.</h2>
+      <p class="ritual__subhead">Consistency is the active ingredient. The products do the rest.</p>
+    </div>
 
-    <div class="ritual-grid">
-      <div class="ritual-column">
-        <h3>Morning</h3>
-        <ol>
-          <li><strong>Cleanse</strong> — Radiant Glow Facial Wash</li>
-          <li><strong>Treat</strong> — Vitamin C Serum</li>
-          <li><strong>Hydrate</strong> — Moisturising Day Cream</li>
-        </ol>
+    <div class="ritual__columns">
+      <div class="ritual__column ritual__column--am">
+        <div class="ritual__column-inner">
+          <span class="ritual__label">MORNING</span>
+          <ol class="ritual__steps">
+            <li>
+              <span class="ritual__step-num">01</span>
+              <div>
+                <h3>Cleanse</h3>
+                <p class="ritual__product">Radiant Glow Facial Wash</p>
+                <p class="ritual__instruction">A gentle reset. 30 seconds, lukewarm water.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ritual__step-num">02</span>
+              <div>
+                <h3>Treat</h3>
+                <p class="ritual__product">Vitamin C Serum</p>
+                <p class="ritual__instruction">3 drops, press into damp skin. Wait 60 seconds.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ritual__step-num">03</span>
+              <div>
+                <h3>Hydrate</h3>
+                <p class="ritual__product">Moisturising Day Cream</p>
+                <p class="ritual__instruction">Pea-sized amount, upward sweeps.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
 
-      <div class="ritual-column">
-        <h3>Evening</h3>
-        <ol>
-          <li><strong>Cleanse</strong> — Radiant Glow Facial Wash</li>
-          <li><strong>Repair</strong> — Retinol Alternative Moisturiser</li>
-        </ol>
+      <div class="ritual__column ritual__column--pm">
+        <div class="ritual__column-inner">
+          <span class="ritual__label">EVENING</span>
+          <ol class="ritual__steps">
+            <li>
+              <span class="ritual__step-num">01</span>
+              <div>
+                <h3>Cleanse</h3>
+                <p class="ritual__product">Radiant Glow Facial Wash</p>
+                <p class="ritual__instruction">Remove the day. 30 seconds, lukewarm water.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ritual__step-num">02</span>
+              <div>
+                <h3>Renew</h3>
+                <p class="ritual__product">Retinol Alternative</p>
+                <p class="ritual__instruction">2 pumps, avoid the eye area. Every other night to start.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ritual__step-num">03</span>
+              <div>
+                <h3>Hydrate</h3>
+                <p class="ritual__product">Moisturising Day Cream</p>
+                <p class="ritual__instruction">Slightly more at night. Seal everything in.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: BUNDLE -->
+  <section class="bundle">
+    <div class="bundle__inner">
+      <div class="bundle__image">
+        <img src="assets/products/web/bundle-hero.jpg" alt="The Complete Ritual — all four BarrierLab products" loading="lazy">
+      </div>
+
+      <div class="bundle__content">
+        <span class="eyebrow">THE COMPLETE RITUAL</span>
+        <h2>Everything your skin needs. Nothing it doesn't.</h2>
+        <p class="bundle__subhead">All four formulas. One barrier ritual. Delivered together.</p>
+
+        <ul class="bundle__items">
+          <li>
+            <span class="bundle__item-name">Radiant Glow Facial Wash</span>
+            <span class="bundle__item-price">€29.99</span>
+          </li>
+          <li>
+            <span class="bundle__item-name">Vitamin C Serum</span>
+            <span class="bundle__item-price">€29.99</span>
+          </li>
+          <li>
+            <span class="bundle__item-name">Moisturising Day Cream</span>
+            <span class="bundle__item-price">€24.99</span>
+          </li>
+          <li>
+            <span class="bundle__item-name">Retinol Alternative</span>
+            <span class="bundle__item-price">€27.99</span>
+          </li>
+        </ul>
+
+        <div class="bundle__pricing">
+          <span class="bundle__price-original">€112.96</span>
+          <span class="bundle__price-current">€89.99</span>
+          <span class="bundle__price-save">Save €23</span>
+        </div>
+
+        <a href="#" class="bundle__cta">Add the Ritual — €89.99</a>
       </div>
     </div>
   </section>
 
   <!-- SECTION 5: HONEST FIT CHECK -->
-  <section id="fit-check">
-    <p class="eyebrow">Honest Fit Check</p>
-    <h2>Is BarrierLab for you?</h2>
-    <p>We'd rather lose a sale than wreck your skin.</p>
+  <section class="fit-check">
+    <div class="fit-check__header">
+      <span class="eyebrow">HONEST FIT CHECK</span>
+      <h2>We'd rather lose a sale than wreck your skin.</h2>
+      <p class="fit-check__subhead">This isn't for everyone. Here's who we built it for — and who should look elsewhere.</p>
+    </div>
 
-    <div class="fit-check-grid">
-      <div class="fit-column">
-        <h3>You'll love it if...</h3>
+    <div class="fit-check__columns">
+      <div class="fit-check__column fit-check__column--fits">
+        <h3>You'll fit in here.</h3>
         <ul>
-          <li>Your skin is sensitive, reactive, or rosacea-prone</li>
-          <li>You've reacted to fragrance, essential oils, or harsh actives</li>
-          <li>You want a simple routine — not a 10-step shelf</li>
-          <li>You care more about ingredients than marketing claims</li>
-          <li>You're rebuilding a damaged barrier and need gentle basics that work</li>
+          <li>Your skin reacts to things it shouldn't</li>
+          <li>You'd rather have four products that work than forty that don't</li>
+          <li>You're rebuilding a barrier that something else broke</li>
         </ul>
       </div>
 
-      <div class="fit-column">
-        <h3>Probably not if...</h3>
+      <div class="fit-check__column fit-check__column--doesnt">
+        <h3>You probably won't.</h3>
         <ul>
-          <li>You want prescription-strength actives</li>
-          <li>You prefer richly scented, luxurious textures</li>
-          <li>You need heavy anti-acne treatments</li>
-          <li>You're hoping for one miracle product</li>
-          <li>You expect dramatic overnight transformation</li>
+          <li>You want prescription-strength actives, now</li>
+          <li>You're looking for a miracle in a bottle</li>
+          <li>You prefer the pharmacy aisle to the bathroom shelf</li>
         </ul>
       </div>
+    </div>
+
+    <div class="fit-check__footer">
+      <p>Still not sure? <a href="#faq">Check the FAQ</a> or <a href="#contact">ask us directly</a> — we'll tell you honestly if it's a fit.</p>
     </div>
   </section>
 
   <!-- SECTION 6: BRAND STORY -->
-  <section id="story">
-    <p class="eyebrow">Our Story</p>
-    <h2>Built for skin that reacts to everything.</h2>
-    <p>We started BarrierLab because we were frustrated — by products full of fragrance, unnecessary fillers, and marketing claims with no science behind them. Products that looked nice but wrecked sensitive skin.</p>
-    <p>So we built the opposite: a small, focused range of formulas that put barrier health first. Every ingredient earns its place. Every product is tested for real results on reactive skin.</p>
+  <section class="story">
+    <div class="story__inner">
+      <div class="story__image">
+        <img src="assets/brand-story.jpg" alt="Fingertips gently touching cream on skin" loading="lazy">
+      </div>
+
+      <div class="story__content">
+        <span class="eyebrow">OUR STORY</span>
+        <h2>Skincare that stopped pretending.</h2>
+        <p class="story__body">We were tired of skincare that promised the world and wrecked our faces. Products loaded with fragrance, fillers, and marketing instead of formulation. So we built the opposite: four honest formulas, barrier-first, nothing to hide behind. Made for the skin that reacts to everything else.</p>
+        <p class="story__signature">— Founded 2024, Aalborg</p>
+      </div>
+    </div>
   </section>
 
   <!-- SECTION 7: CLOSING CTA -->
@@ -242,6 +346,52 @@
     <p>The Complete Barrier Ritual Bundle is the easiest way in. Four products. One routine. €89.99.</p>
     <a href="#" class="cta-primary">Shop the Bundle →</a>
   </section>
+
+  <script>
+    (function () {
+      const header = document.querySelector('.site-header');
+      if (!header) return;
+      const onScroll = () => {
+        if (window.scrollY > 80) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+    (function () {
+      const video = document.querySelector('.hero-video');
+      if (!video) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isNarrow = window.innerWidth < 900;
+      const conn = navigator.connection;
+      const slowConnection = conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g');
+
+      if (prefersReducedMotion || isNarrow || slowConnection) return;
+
+      video.src = video.dataset.src;
+      video.load();
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          }
+        }, { threshold: 0.1 });
+        io.observe(video);
+      } else {
+        video.play().catch(() => {});
+      }
+    })();
+  </script>
 
   <!-- FOOTER -->
   <footer>
